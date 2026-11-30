@@ -11,9 +11,14 @@
     color: var(--text-color);
 }
 
+body {
+    margin: 0;
+}
+
 #body {
     text-align: center;
     margin: auto;
+    padding: 8px 8px calc(var(--citation-height, 12rem) + 1rem);
 }
 
 #title {
@@ -132,6 +137,14 @@
 }
 
 #bibtex {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    max-height: 35vh;
+    overflow-y: auto;
     background-color: #F4F4F4;
     margin: auto;
     overflow-x: auto;

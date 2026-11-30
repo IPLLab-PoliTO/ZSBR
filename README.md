@@ -2,27 +2,16 @@
 
 Code for **Zero-Shot Burst Restoration via Diffusion MAP Inference with Poisson-Gaussian Noise Likelihood** (NeurIPS 2026), by Ziyao Yi, Luca Savant Aira, Diego Valsesia, Tiziano Bianchi, and Enrico Magli. ZSBR combines a pretrained diffusion prior with a physical burst formation model, jointly refining image alignment and optionally sensor noise parameters without paired restoration training data.
 
-[Paper](https://neurips.cc/virtual/2026/loc/paris/poster/155255) · [Project page source](docs/)
+[Paper](https://neurips.cc/virtual/2026/loc/paris/poster/155255) · [Project page](https://ipllab-polito.github.io/ZSBR/)
 
 ## Setup
 
-Create the environment from [environment.yml](environment.yml) on Linux with an NVIDIA GPU. It pins Python 3.11.14, CUDA Toolkit 12.8.1, PyTorch 2.10.0, Diffusers 0.36.0, Transformers 5.0.0, Accelerate 1.12.0, and CuPy 13.6.0. The environment includes packages beyond inference requirements; recreating it has not been tested here.
+Create the environment from [environment.yml](environment.yml) on Linux with an NVIDIA GPU. It pins Python 3.11.14, CUDA Toolkit 12.8.1, PyTorch 2.10.0, Diffusers 0.36.0, Transformers 5.0.0, Accelerate 1.12.0, and CuPy 13.6.0. Environment creation, dependency consistency (`pip check`), and application imports have been verified on Linux.
 
 ```bash
 git submodule update --init --recursive
 conda env create --name zsbr --file environment.yml
 conda activate zsbr
-```
-
-GPU smoke tests also passed with Python 3.12.13 and PyTorch 2.5.1/CUDA 12.1 on an RTX A6000, using the same Diffusers, Transformers, Accelerate, and CuPy versions. For that smaller setup:
-
-```bash
-conda create --name zsbr-smoke python=3.12 -y
-conda activate zsbr-smoke
-pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
-pip install diffusers==0.36.0 transformers==5.0.0 accelerate==1.12.0 \
-    cupy-cuda12x==13.6.0 hydra-core==1.3.2 omegaconf==2.3.0 \
-    numpy==2.4.3 opencv-python==4.13.0.92 pillow exifread==2.3.2
 ```
 
 PWC-Net is included at `pwcnet/` as a submodule of [sniklaus/pytorch-pwc](https://github.com/sniklaus/pytorch-pwc), pinned to commit `4a92963e4059d7e57b08244ada7cc2e34234fde0`. [pwcnet_wrapper.py](pwcnet_wrapper.py) provides the batched adapter and uses the submodule's CUDA correlation layer. The environment includes `cupy-cuda12x==13.6.0`; the adapter's GPL-3.0 license is in [PWCNET-LICENSE](PWCNET-LICENSE).
@@ -35,7 +24,16 @@ unzip /path/to/downloads/pwcnet-weights.zip -d pwcnet
 
 The pretrained weights originate from PWC-Net by Deqing Sun, Xiaodong Yang, Ming-Yu Liu, and Jan Kautz, converted to PyTorch by Simon Niklaus. They retain the original [CC BY-NC-SA 4.0 terms](https://github.com/NVlabs/PWC-Net/blob/master/LICENSE.md), including noncommercial use and attribution; see the notice included in the ZIP. The adapter preserves the original restoration implementation's input order, resizing, and flow scaling conventions.
 
-Allow access to `stabilityai/stable-diffusion-2-1-base`, or override `model_id` with a local copy. Run commands from the repository root so local imports and checkpoint paths resolve.
+For an offline copy of Stable Diffusion 2.1 base, open its release on the [GitHub Releases page](https://github.com/IPLLab-PoliTO/ZSBR/releases) and download all five attachments: `stable-diffusion-2-1-base-config.zip`, `stable-diffusion-2-1-base-unet-00001.zip`, `stable-diffusion-2-1-base-unet-00002.zip`, `stable-diffusion-2-1-base-text-encoder.zip`, and `stable-diffusion-2-1-base-vae.zip`. Extract them into `models/`:
+
+```bash
+mkdir -p models
+for archive in /path/to/downloads/stable-diffusion-2-1-base-*.zip; do
+    unzip -o "$archive" -d models
+done
+```
+
+Append `model_id=models/stable-diffusion-2-1-base` to the inference commands below to use these local weights. Alternatively, the default `model_id=stabilityai/stable-diffusion-2-1-base` loads from Hugging Face or its cache. The full-precision UNet is sharded without changing tensor values to fit the attachment size limit. Each ZIP includes the original model card, attribution, packaging notice, and CreativeML Open RAIL++-M license; its use restrictions continue to apply. Run commands from the repository root so local imports and checkpoint paths resolve.
 
 ## Data
 
@@ -76,22 +74,9 @@ SyntheticBurst contains 300 scenes with 14 packed RAW frames each (`4×48×48`) 
 
 Credit the original [SyntheticBurst/BurstSR authors](https://github.com/goutamgmb/deep-burst-sr) and [BPN denoising authors](https://github.com/likesum/bpn); the datasets retain their original terms.
 
-## Quick check
-
-After extracting the weights and data, run one scene with three diffusion steps and one inner update per step:
-
-```bash
-python main.py dataset=ntire21 optimizer=adam loss=nll \
-    dataloader.batch_size=1 max_batches=1 \
-    ZSBR.num_inference_steps=3 ZSBR.num_inner_steps=1 \
-    +seed=0 +output_dir=outputs/smoke/synthetic
-```
-
-Set `CUDA_VISIBLE_DEVICES` to an idle GPU if needed. Change `dataset=ntire21` to `denoising` or `real_sr`, and choose a separate output directory, to check the other tasks. All three checks passed on one scene each, including PWC-Net CUDA correlation, diffusion/NLL updates, and saving finite output tensors to `rank0/batch0.pt`. These short runs verify execution, not restoration quality or the paper's reported metrics. `max_batches` limits output batches per process; leave it `null` for full evaluation. Restoration errors terminate the command with a nonzero exit status.
-
 ## Main results
 
-The following commands use the paper settings; only the short checks above have been run here. Defaults are Stable Diffusion 2.1, 50 diffusion steps, 10 inner steps, Adam, Poisson–Gaussian NLL, and online affine refinement. Batch size 1 is used here to reduce memory needs; the repository default is 5 per process.
+The following commands use the paper settings. Defaults are Stable Diffusion 2.1, 50 diffusion steps, 10 inner steps, Adam, Poisson–Gaussian NLL, and online affine refinement. Batch size 1 is used here to reduce memory needs; the repository default is 5 per process.
 
 ```bash
 # SyntheticBurst, 4× super-resolution (Table 1)

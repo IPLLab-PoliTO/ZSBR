@@ -95,6 +95,15 @@ function make_site(paper) {
     }
     bibtex.appendChild(button);
     bibtex.appendChild(bibtextext);
+
+    // Reserve space so the fixed citation banner never covers page content.
+    const reserveCitationSpace = () => {
+        document.documentElement.style.setProperty(
+            "--citation-height", bibtex.getBoundingClientRect().height + "px"
+        );
+    };
+    reserveCitationSpace();
+    new ResizeObserver(reserveCitationSpace).observe(bibtex);
 }
 
 fetch("./paper.json").then(response => response.json()).then(json => make_site(json));
