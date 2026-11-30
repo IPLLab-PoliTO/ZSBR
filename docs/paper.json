@@ -1,0 +1,65 @@
+{
+    "title": "Zero-Shot Burst Restoration via Diffusion MAP Inference with Poisson-Gaussian Noise Likelihood",
+    "conference": "Accepted at NeurIPS 2026",
+    "authors": [
+        {
+            "name": "Ziyao Yi",
+            "email": "ziyao.yi@polito.it",
+            "affiliations": [
+                "1"
+            ],
+            "footnote": [
+                "*"
+            ]
+        },
+        {
+            "name": "Luca Savant Aira",
+            "email": "luca.savant@polito.it",
+            "affiliations": [
+                "1"
+            ],
+            "footnote": [
+                "*"
+            ]
+        },
+        {
+            "name": "Diego Valsesia",
+            "email": "diego.valsesia@polito.it",
+            "affiliations": [
+                "1"
+            ],
+            "footnote": []
+        },
+        {
+            "name": "Tiziano Bianchi",
+            "email": "tiziano.bianchi@polito.it",
+            "affiliations": [
+                "1"
+            ],
+            "footnote": []
+        },
+        {
+            "name": "Enrico Magli",
+            "email": "enrico.magli@polito.it",
+            "affiliations": [
+                "1"
+            ],
+            "footnote": []
+        }
+    ],
+    "affiliations": [
+        "Politecnico di Torino"
+    ],
+    "footnotes": [
+        [
+            "*",
+            "Equal contribution."
+        ]
+    ],
+    "URLs": {
+        "paper": "https://neurips.cc/virtual/2026/loc/paris/poster/155255",
+        "code": "https://github.com/IPLLab-PoliTO/ZSBR"
+    },
+    "abstract": "Burst image restoration aims to reconstruct a high-quality image from a sequence of low-quality frames. While state-of-the-art supervised methods achieve excellent performance, they rely on extensive paired datasets that may be difficult to acquire in practice and often fail to generalize across different camera sensors or real-world noise levels. Zero-shot diffusion-based methods offer a compelling, training-free alternative. However, they typically struggle on burst imaging due to their assumption of known forward operators. In this paper, we introduce ZSBR: Zero-Shot Burst Restoration, a zero-shot diffusion framework for burst restoration that performs MAP-style inference by combining a pretrained diffusion prior with a physically grounded burst formation model. ZSBR accounts for signal-dependent RAW noise by leveraging a continuous Poisson-Gaussian model. Moreover, unlike common diffusion-based methods that assume a fixed operator, ZSBR refines image alignment parameters online by optimizing per-frame affine matrices within the forward model during sampling. To stabilize the resulting optimization, we integrate an adaptive descent scheme into the sampling loop. Moreover, the method is flexible and allows to achieve a desired distortion-perception tradeoff. Experimental results show that our method provides a flexible and robust solution to burst restoration without requiring any paired training example.",
+    "base64bibtex": "QGlucHJvY2VlZGluZ3N7eWkyMDI2enNiciwKICB0aXRsZT17WmVyby1TaG90IEJ1cnN0IFJlc3RvcmF0aW9uIHZpYSBEaWZmdXNpb24ge01BUH0gSW5mZXJlbmNlIHdpdGgge1BvaXNzb24tR2F1c3NpYW59IE5vaXNlIExpa2VsaWhvb2R9LAogIGF1dGhvcj17WWksIFppeWFvIGFuZCBTYXZhbnQgQWlyYSwgTHVjYSBhbmQgVmFsc2VzaWEsIERpZWdvIGFuZCBCaWFuY2hpLCBUaXppYW5vIGFuZCBNYWdsaSwgRW5yaWNvfSwKICBib29rdGl0bGU9e0FkdmFuY2VzIGluIE5ldXJhbCBJbmZvcm1hdGlvbiBQcm9jZXNzaW5nIFN5c3RlbXN9LAogIHllYXI9ezIwMjZ9LAogIHVybD17aHR0cHM6Ly9uZXVyaXBzLmNjL3ZpcnR1YWwvMjAyNi9sb2MvcGFyaXMvcG9zdGVyLzE1NTI1NX0KfQ=="
+}

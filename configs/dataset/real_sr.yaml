@@ -1,0 +1,14 @@
+# @package _global_
+
+dataset:
+  _target_: dataset.RealBurstVal
+  root: "datasets/RealBurstVal/val"
+  burst_size: 14
+
+operator:
+  _target_: operations.NTIRE21Operator
+
+ZSBR:
+  compensate_NTIRE21_flow_bug: false
+  upscale_after_pwcnet: true
+  num_inference_steps: 100

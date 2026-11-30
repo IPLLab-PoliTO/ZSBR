@@ -1,0 +1,4 @@
+# @package _global_
+
+ZSBR:
+  use_nll_loss: true

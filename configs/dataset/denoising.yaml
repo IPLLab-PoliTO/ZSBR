@@ -1,0 +1,13 @@
+# @package _global_
+
+dataset:
+  _target_: dataset.SyntheticBurstDenoising
+  root: "datasets/color_testset"
+  burst_size: 8
+
+operator:
+  _target_: operations.BurstDenoisingDatasetOperator
+
+ZSBR:
+  compensate_NTIRE21_flow_bug: false
+  upscale_after_pwcnet: true

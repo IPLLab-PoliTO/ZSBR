@@ -1,0 +1,4 @@
+[submodule "pwcnet"]
+	path = pwcnet
+	url = https://github.com/sniklaus/pytorch-pwc.git
+	ignore = untracked

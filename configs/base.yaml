@@ -1,0 +1,26 @@
+defaults:
+  - dataset: null
+  - optimizer: null
+  - loss: null
+  - _self_
+
+# Model configuration
+model_id: "stabilityai/stable-diffusion-2-1-base"
+
+# Dataloader configuration
+dataloader:
+  batch_size: 5
+  shuffle: false
+
+# Limit the number of output batches for a quick smoke test; null runs all data.
+max_batches: null
+
+# Hyperparameters for the diffusion process
+ZSBR:
+  num_inference_steps: 50
+  guidance_scale: 0.0
+  num_inner_steps: 10
+  force_learn_noise_levels: false
+  disable_affine_flow: false
+  positive_prompt: "realistic photo, natural contrast, natural colors, clean image"
+  negative_prompt: "overtextured, exaggerated details, oversharpened, halos, ringing, moire, aliasing, crunchy, HDR artifacts, plastic, waxy, smeared, watercolor, painterly, illustration, cartoon, CGI, 3d render, text, watermark, logo"

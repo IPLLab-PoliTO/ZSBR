@@ -1,0 +1,9 @@
+# @package _global_
+
+ZSBR:
+  use_adam: true
+  project_gradient: true
+  base_lr: 0.048
+  scheduler:
+    _target_: torch.optim.lr_scheduler.ConstantLR
+    factor: 1.0

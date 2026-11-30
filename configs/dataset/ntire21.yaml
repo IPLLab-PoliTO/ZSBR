@@ -1,0 +1,13 @@
+# @package _global_
+
+dataset:
+  _target_: dataset.SyntheticBurstVal
+  root: "datasets/SynBurstVal"
+  burst_size: 14
+
+operator:
+  _target_: operations.NTIRE21Operator
+
+ZSBR:
+  compensate_NTIRE21_flow_bug: true
+  upscale_after_pwcnet: true
